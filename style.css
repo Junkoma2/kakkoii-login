@@ -348,33 +348,74 @@ input:focus {
    ============================================================ */
 .theme-picker {
   position: fixed;
-  bottom: 36px;
+  bottom: 20px;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
-  gap: 10px;
+  gap: 4px;
   z-index: 100;
 }
 
+/* タップ領域は40x40pxを確保しつつ、見た目のドット自体は::beforeで小さく描く */
 .theme-dot {
-  width: 10px;
-  height: 10px;
+  position: relative;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   border-radius: 50%;
   border: none;
   cursor: pointer;
   padding: 0;
-  opacity: .4;
-  transition: opacity .2s, transform .2s;
-  background: var(--dot-color);
+  background: transparent;
 }
 
-.theme-dot[data-theme-val="minimal"] { background: #111; }
-.theme-dot[data-theme-val="luxe"]    { background: #c9a84c; }
-.theme-dot[data-theme-val="glass"]   { background: #e879f9; }
-.theme-dot[data-theme-val="cyber"]   { background: #00ff88; }
+.theme-dot::before {
+  content: "";
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--dot-color);
+  opacity: .55;
+  /* 明暗どちらの背景上でも埋もれないよう、白+黒の二重リングで縁取る */
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.55),
+    0 0 0 2px rgba(0,0,0,.55);
+  transition: opacity .2s, transform .2s, box-shadow .2s;
+}
 
-.theme-dot.active { opacity: 1; transform: scale(1.4); }
-.theme-dot:hover  { opacity: .8; }
+.theme-dot[data-theme-val="minimal"]::before { background: #111; }
+.theme-dot[data-theme-val="luxe"]::before    { background: #c9a84c; }
+.theme-dot[data-theme-val="glass"]::before   { background: #e879f9; }
+.theme-dot[data-theme-val="cyber"]::before   { background: #00ff88; }
+
+.theme-dot.active::before {
+  opacity: 1;
+  transform: scale(1.5);
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.7),
+    0 0 0 3px rgba(0,0,0,.6),
+    0 0 8px var(--dot-color);
+}
+
+.theme-dot:hover::before { opacity: .85; }
+
+/* キーボード操作時、フォーカス中のテーマを明示するハロー */
+.theme-dot:focus-visible {
+  outline: none;
+}
+
+.theme-dot:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 4px rgba(0,0,0,.6);
+}
 
 /* ============================================================
    シェイク
