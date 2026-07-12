@@ -192,8 +192,7 @@ body {
   margin-bottom: 12px;
 }
 
-.app-title::before {
-  content: var(--title);
+.app-title {
   font-size: 20px;
   font-weight: 700;
   letter-spacing: .2em;
@@ -202,26 +201,22 @@ body {
   margin-bottom: 6px;
 }
 
-[data-theme="minimal"] .app-title::before {
+[data-theme="minimal"] .app-title {
   font-size: 26px;
   font-weight: 600;
   letter-spacing: 0;
 }
 
-.login-sub::before {
-  content: var(--subtitle);
+.login-sub {
   font-size: 11px;
   letter-spacing: .12em;
   color: var(--muted);
 }
 
-[data-theme="minimal"] .login-sub::before,
-[data-theme="glass"]   .login-sub::before { letter-spacing: .02em; font-size: 13px; }
+[data-theme="minimal"] .login-sub,
+[data-theme="glass"]   .login-sub { letter-spacing: .02em; font-size: 13px; }
 
 .field { margin-bottom: 20px; }
-
-.field-label-id::before { content: var(--label-id); }
-.field-label-pw::before { content: var(--label-pw); }
 
 .field-label-id,
 .field-label-pw {

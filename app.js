@@ -5,15 +5,19 @@ const emailInput = document.getElementById("email");
 const pwInput    = document.getElementById("password");
 const errorMsg   = document.getElementById("error-msg");
 const emailError = document.getElementById("email-error");
+const appTitle   = document.querySelector(".app-title");
+const loginSub   = document.querySelector(".login-sub");
+const labelId    = document.querySelector(".field-label-id");
+const labelPw    = document.querySelector(".field-label-pw");
 let submitting = false;
 
 const THEMES = ["cyber", "minimal", "luxe", "glass"];
 
 const THEME_CONFIG = {
-  cyber:   { btn: "LOGIN",    authLabel: "AUTHENTICATING..." },
-  minimal: { btn: "Continue", authLabel: "確認中..." },
-  luxe:    { btn: "ENTER",    authLabel: "VERIFYING..." },
-  glass:   { btn: "Sign In",  authLabel: "Signing in..." },
+  cyber:   { btn: "LOGIN",    authLabel: "AUTHENTICATING...", title: "SYSTEM LOGIN",   subtitle: "AUTHORIZED PERSONNEL ONLY", labelId: "ID",      labelPw: "PASSWORD" },
+  minimal: { btn: "Continue", authLabel: "確認中...",          title: "Sign in",         subtitle: "Welcome back",              labelId: "Email",   labelPw: "Password" },
+  luxe:    { btn: "ENTER",    authLabel: "VERIFYING...",       title: "PRIVATE ACCESS",  subtitle: "Members Only",              labelId: "Account", labelPw: "Passphrase" },
+  glass:   { btn: "Sign In",  authLabel: "Signing in...",      title: "WELCOME",         subtitle: "Sign in to continue",       labelId: "Email",   labelPw: "Password" },
 };
 
 // ---- ストレージ ----
@@ -41,6 +45,10 @@ function applyTheme(theme) {
   if (!loginBtn.disabled) {
     btnLabel.textContent = THEME_CONFIG[theme]?.btn ?? "LOGIN";
   }
+  appTitle.textContent = THEME_CONFIG[theme]?.title ?? "SYSTEM LOGIN";
+  loginSub.textContent = THEME_CONFIG[theme]?.subtitle ?? "AUTHORIZED PERSONNEL ONLY";
+  labelId.textContent  = THEME_CONFIG[theme]?.labelId ?? "ID";
+  labelPw.textContent  = THEME_CONFIG[theme]?.labelPw ?? "PASSWORD";
   document.querySelectorAll(".theme-dot").forEach(dot => {
     dot.classList.toggle("active", dot.dataset.themeVal === theme);
     dot.setAttribute("aria-pressed", dot.dataset.themeVal === theme ? "true" : "false");
