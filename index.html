@@ -14,18 +14,18 @@
       <div class="login-box">
         <div class="login-header">
           <div class="logo-mark" aria-hidden="true"></div>
-          <h1 class="app-title"></h1>
-          <p class="login-sub"></p>
+          <h1 class="app-title">SYSTEM LOGIN</h1>
+          <p class="login-sub">AUTHORIZED PERSONNEL ONLY</p>
         </div>
         <form id="login-form" autocomplete="off" novalidate>
           <div class="field">
-            <label for="email" class="field-label-id"></label>
-            <input id="email" type="email" placeholder="user@example.com" spellcheck="false" autocapitalize="off" autocomplete="new-password" />
+            <label for="email" class="field-label-id">ID</label>
+            <input id="email" type="email" placeholder="user@example.com" spellcheck="false" autocapitalize="off" autocomplete="new-password" aria-describedby="email-error" />
             <p id="email-error" class="error-msg" hidden>IDを入力してください</p>
           </div>
           <div class="field">
-            <label for="password" class="field-label-pw"></label>
-            <input id="password" type="password" placeholder="••••••••" autocomplete="new-password" />
+            <label for="password" class="field-label-pw">PASSWORD</label>
+            <input id="password" type="password" placeholder="••••••••" autocomplete="new-password" aria-describedby="error-msg" />
             <p id="error-msg" class="error-msg" hidden>パスワードが短すぎます</p>
           </div>
           <button id="login-btn" type="submit" class="login-btn">
