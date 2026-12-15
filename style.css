@@ -637,3 +637,21 @@ h2 {
   .success-flash { animation: none; opacity: 0; }
   .shake       { animation: none; }
 }
+
+/* ---- デモ案内・入力エラー ---- */
+.demo-notice {
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--text);
+  background: var(--accent-dim);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin: -16px 0 24px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+input[aria-invalid="true"] { border-color: var(--danger); }
+
+.storage-error { margin: 0 0 12px; line-height: 1.6; }

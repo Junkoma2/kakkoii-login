@@ -17,17 +17,19 @@
           <h1 class="app-title">SYSTEM LOGIN</h1>
           <p class="login-sub">AUTHORIZED PERSONNEL ONLY</p>
         </div>
+        <p id="demo-notice" class="demo-notice">これは演出を楽しむデモです。認証は行わず、入力内容は送信も保存もされません。普段使うメールアドレスやパスワードは入力しないでください。</p>
         <form id="login-form" autocomplete="off" novalidate>
           <div class="field">
             <label for="email" class="field-label-id">ID</label>
             <input id="email" type="email" placeholder="user@example.com" spellcheck="false" autocapitalize="off" autocomplete="new-password" aria-describedby="email-error" />
-            <p id="email-error" class="error-msg" hidden>IDを入力してください</p>
+            <p id="email-error" class="error-msg" aria-live="polite" hidden>メールアドレスを入力してください</p>
           </div>
           <div class="field">
             <label for="password" class="field-label-pw">PASSWORD</label>
             <input id="password" type="password" placeholder="••••••••" autocomplete="new-password" aria-describedby="error-msg" />
-            <p id="error-msg" class="error-msg" hidden>パスワードが短すぎます</p>
+            <p id="error-msg" class="error-msg" aria-live="polite" hidden>パスワードは5文字以上で入力してください</p>
           </div>
+          <p id="storage-error" class="error-msg storage-error" role="alert" hidden>このブラウザでは一時保存が使えないため、成功画面へ進めませんでした。開始画面へ戻りました。</p>
           <button id="login-btn" type="submit" class="login-btn">
             <span id="btn-label"></span>
           </button>
