@@ -7,6 +7,7 @@ const errorMsg   = document.getElementById("error-msg");
 const emailError = document.getElementById("email-error");
 const appTitle   = document.querySelector(".app-title");
 const loginSub   = document.querySelector(".login-sub");
+const storageError = document.getElementById("storage-error");
 const labelId    = document.querySelector(".field-label-id");
 const labelPw    = document.querySelector(".field-label-pw");
 let submitting = false;
@@ -62,29 +63,67 @@ document.querySelectorAll(".theme-dot").forEach(dot => {
   dot.addEventListener("click", () => applyTheme(dot.dataset.themeVal));
 });
 
+// ---- 入力チェック（形式のみ。認証・送信はしない） ----
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const MIN_PASSWORD_LENGTH = 5;
+
+function emailProblem(value) {
+  if (!value) return "メールアドレスを入力してください";
+  if (!EMAIL_PATTERN.test(value)) return "メールアドレスの形式で入力してください（例: user@example.com）";
+  return "";
+}
+
+function passwordProblem(value) {
+  return value.length >= MIN_PASSWORD_LENGTH ? "" : "パスワードは" + MIN_PASSWORD_LENGTH + "文字以上で入力してください";
+}
+
+function showFieldError(input, errorEl, message) {
+  errorEl.textContent = message;
+  errorEl.hidden = !message;
+  input.setAttribute("aria-invalid", message ? "true" : "false");
+}
+
+function shake(input) {
+  const field = input.closest(".field");
+  field.classList.add("shake");
+  setTimeout(() => field.classList.remove("shake"), 400);
+}
+
+// 一度エラーを見たあとは、入力のたびにその場で表示を更新する
+emailInput.addEventListener("input", () => {
+  if (!emailError.hidden) showFieldError(emailInput, emailError, emailProblem(emailInput.value.trim()));
+});
+pwInput.addEventListener("input", () => {
+  if (!errorMsg.hidden) showFieldError(pwInput, errorMsg, passwordProblem(pwInput.value));
+});
+emailInput.addEventListener("blur", () => {
+  if (emailInput.value.trim()) showFieldError(emailInput, emailError, emailProblem(emailInput.value.trim()));
+});
+
 // ---- ログイン処理 ----
 form.addEventListener("submit", (e) => {
   e.preventDefault();
   if (submitting) return;
+  storageError.hidden = true;
 
   const email = emailInput.value.trim();
   const pw    = pwInput.value;
 
-  if (!email) {
-    emailError.hidden = false;
-    emailInput.closest(".field").classList.add("shake");
-    setTimeout(() => emailInput.closest(".field").classList.remove("shake"), 400);
+  const emailMsg = emailProblem(email);
+  showFieldError(emailInput, emailError, emailMsg);
+  if (emailMsg) {
+    shake(emailInput);
+    emailInput.focus();
     return;
   }
-  emailError.hidden = true;
 
-  if (pw.length <= 4) {
-    errorMsg.hidden = false;
-    pwInput.closest(".field").classList.add("shake");
-    setTimeout(() => pwInput.closest(".field").classList.remove("shake"), 400);
+  const pwMsg = passwordProblem(pw);
+  showFieldError(pwInput, errorMsg, pwMsg);
+  if (pwMsg) {
+    shake(pwInput);
+    pwInput.focus();
     return;
   }
-  errorMsg.hidden = true;
   submitting = true;
   loginBtn.disabled = true;
 
@@ -122,10 +161,26 @@ function startLoading(lines, email) {
 
 // ---- success.html へリダイレクト ----
 function redirect(email) {
-  sessionStorage.setItem("kk-session", JSON.stringify({
-    name:      email.split("@")[0].toUpperCase(),
-    sessionId: Math.random().toString(36).slice(2, 10).toUpperCase(),
-    loginTime: new Date().toLocaleTimeString("ja-JP"),
-  }));
+  try {
+    sessionStorage.setItem("kk-session", JSON.stringify({
+      name:      email.split("@")[0].toUpperCase(),
+      sessionId: Math.random().toString(36).slice(2, 10).toUpperCase(),
+      loginTime: new Date().toLocaleTimeString("ja-JP"),
+    }));
+  } catch {
+    // 一時保存できないと成功画面を出せないため、停止せず開始画面へ戻して理由を伝える
+    returnToStart();
+    return;
+  }
   location.href = "success.html";
+}
+
+function returnToStart() {
+  document.getElementById("screen-loading").hidden = true;
+  document.getElementById("screen-login").hidden = false;
+  pwInput.value = "";
+  submitting = false;
+  loginBtn.disabled = false;
+  applyTheme(document.documentElement.dataset.theme);
+  storageError.hidden = false;
 }
